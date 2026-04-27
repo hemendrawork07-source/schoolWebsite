@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New B B D Public School</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1565C0;
+    --blue-light: #1E88E5;
+    --sky: #E3F2FD;
+    --orange: #FF6F00;
+    --orange-light: #FFA000;
+    --yellow: #FFF8E1;
+    --white: #ffffff;
+    --gray: #607D8B;
+    --light: #F5F7FA;
+    --dark: #1A237E;
+    --text: #263238;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Poppins', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+
+  /* PAGE SYSTEM */
+  .page { display: none; }
+  .page.active { display: block; animation: fadeUp 0.4s ease; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+  /* NAV */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:999;
+    background: var(--blue);
+    box-shadow: 0 3px 16px rgba(21,101,192,0.3);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4%; height: 68px;
+  }
+  .nav-logo { display:flex; align-items:center; gap:12px; cursor:pointer; }
+  .logo-box {
+    width: 44px; height: 44px; border-radius: 8px;
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 15px; color: var(--blue); line-height: 1.1; text-align: center;
+  }
+  .logo-name { color: var(--white); font-size: 16px; font-weight: 700; line-height: 1.2; }
+  .logo-sub { color: rgba(255,255,255,0.7); font-size: 10px; font-weight: 400; }
+
+  .nav-links { display: flex; gap: 4px; }
+  .nav-btn {
+    background: none; border: none; color: rgba(255,255,255,0.85);
+    font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500;
+    padding: 8px 14px; border-radius: 6px; cursor: pointer; transition: all 0.2s;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.15); color: var(--white); }
+  .nav-btn.active { background: var(--orange); color: var(--white); }
+
+  .nav-apply {
+    background: var(--orange); color: var(--white); border: none;
+    font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600;
+    padding: 10px 22px; border-radius: 6px; cursor: pointer; transition: all 0.2s;
+  }
+  .nav-apply:hover { background: var(--orange-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; padding-top: 68px;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--blue) 50%, var(--blue-light) 100%);
+    display: flex; align-items: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -80px; left: -80px;
+    width: 350px; height: 350px; border-radius: 50%;
+    background: rgba(255,111,0,0.1);
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; padding: 60px 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 2; }
+  
+  .hero-tag { display: inline-block; background: var(--orange); color: var(--white); font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 4px; margin-bottom: 20px; }
+  .hero-title { font-family: 'Merriweather', serif; font-size: clamp(30px,4vw,50px); color: var(--white); line-height: 1.2; font-weight: 700; margin-bottom: 16px; }
+  .hero-title span { color: #FFD54F; }
+  .hero-desc { font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.8; margin-bottom: 32px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-orange { background: var(--orange); color: var(--white); border: none; padding: 13px 28px; border-radius: 7px; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.25s; }
+  .btn-orange:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,111,0,0.4); }
+  .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.5); padding: 13px 28px; border-radius: 7px; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.25s; }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+  .hero-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 40px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+  .hstat { padding: 18px 12px; text-align: center; background: rgba(255,255,255,0.07); }
+  .hstat-num { font-size: 28px; font-weight: 800; color: #FFD54F; font-family: 'Merriweather', serif; }
+  .hstat-lbl { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+  .hero-card {
+    background: var(--white); border-radius: 16px; padding: 40px 32px; text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .school-icon { font-size: 64px; margin-bottom: 16px; }
+  .card-school-name { font-family: 'Merriweather', serif; font-size: 20px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+  .card-estb { font-size: 12px; color: var(--gray); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+  .card-divider { width: 40px; height: 3px; background: var(--orange); margin: 0 auto 16px; border-radius: 2px; }
+  .card-motto { font-size: 14px; color: var(--gray); font-style: italic; line-height: 1.6; }
+
+  /* SECTION */
+  .sec { padding: 80px 5%; }
+  .sec.bg-light { background: var(--light); }
+  .sec.bg-blue { background: var(--blue); }
+  .sec.bg-sky { background: var(--sky); }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+
+  .sec-head { text-align: center; margin-bottom: 50px; }
+  .sec-tag { font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .sec-title { font-family: 'Merriweather', serif; font-size: clamp(24px,3vw,36px); font-weight: 700; color: var(--dark); margin-bottom: 12px; }
+  .sec-title.white { color: var(--white); }
+  .sec-bar { width: 48px; height: 3px; background: var(--orange); margin: 0 auto; border-radius: 2px; }
+  .sec-sub { max-width: 500px; margin: 14px auto 0; font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+  /* FEATURE CARDS */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 24px; }
+  .card {
+    background: var(--white); border-radius: 12px; padding: 30px 24px;
+    border: 2px solid transparent; box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    transition: all 0.25s;
+  }
+  .card:hover { border-color: var(--blue-light); transform: translateY(-5px); box-shadow: 0 12px 32px rgba(21,101,192,0.12); }
+  .card-icon { font-size: 36px; margin-bottom: 14px; }
+  .card-title { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  .card-desc { font-size: 13px; color: var(--gray); line-height: 1.7; }
+
+  /* NOTICE */
+  .notice-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .notice-box { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .notice-top { background: var(--blue); color: var(--white); padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; }
+  .notice-top h3 { font-size: 16px; font-weight: 600; }
+  .notice-badge { background: var(--orange); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; letter-spacing: 1px; }
+  .notice-row { display: flex; gap: 14px; padding: 14px 22px; border-bottom: 1px solid #f0f0f0; align-items: flex-start; cursor: pointer; transition: background 0.2s; }
+  .notice-row:hover { background: var(--sky); }
+  .n-date { min-width: 44px; background: var(--sky); border-radius: 6px; padding: 6px; text-align: center; }
+  .n-day { font-size: 18px; font-weight: 700; color: var(--blue); line-height: 1; }
+  .n-mon { font-size: 9px; text-transform: uppercase; color: var(--gray); }
+  .n-title { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 3px; }
+  .n-info { font-size: 12px; color: var(--gray); }
+
+  /* RESULTS */
+  .res-summary { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-bottom: 36px; }
+  .res-stat { background: var(--white); border-radius: 10px; padding: 22px 16px; text-align: center; box-shadow: 0 3px 14px rgba(0,0,0,0.07); border-top: 4px solid var(--blue); }
+  .res-stat:nth-child(2) { border-top-color: var(--orange); }
+  .res-stat:nth-child(3) { border-top-color: #00897B; }
+  .res-stat:nth-child(4) { border-top-color: #8E24AA; }
+  .res-val { font-family: 'Merriweather', serif; font-size: 30px; font-weight: 700; color: var(--dark); }
+  .res-lbl { font-size: 11px; color: var(--gray); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+  .table-wrap { overflow-x: auto; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { background: var(--blue); color: var(--white); padding: 14px 18px; text-align: left; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
+  tbody td { padding: 14px 18px; font-size: 13px; border-bottom: 1px solid #f0f0f0; background: var(--white); }
+  tbody tr:hover td { background: var(--sky); }
+  .rank { font-family: 'Merriweather', serif; font-size: 18px; font-weight: 700; color: var(--orange); }
+  .gb { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+  .ga { background: #E8F5E9; color: #2E7D32; }
+  .gb2 { background: #E3F2FD; color: #1565C0; }
+
+  /* FACULTY */
+  .fac-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 22px; }
+  .fac-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.08); transition: all 0.25s; border: 2px solid transparent; }
+  .fac-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(21,101,192,0.15); border-color: var(--blue-light); }
+  .fac-top { height: 130px; display: flex; align-items: center; justify-content: center; }
+  .fac-avatar { width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Merriweather', serif; font-size: 26px; font-weight: 700; color: var(--white); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+  .fac-body { padding: 18px; }
+  .fac-name { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 2px; }
+  .fac-sub { font-size: 11px; font-weight: 600; color: var(--orange); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .fac-exp { font-size: 12px; color: var(--gray); display: flex; align-items: center; gap: 5px; }
+  .fac-exp::before { content:''; width:7px;height:7px;border-radius:50%;background:var(--blue); display:block; }
+
+  /* GALLERY */
+  .gal-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+  .gal-item { border-radius: 10px; overflow: hidden; aspect-ratio: 4/3; position: relative; cursor: pointer; }
+  .gal-item.big { grid-column: span 2; aspect-ratio: auto; }
+  .gal-inner { width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:52px;transition:transform 0.3s; }
+  .gal-item:hover .gal-inner { transform: scale(1.05); }
+  .gal-over { position:absolute;inset:0;background:linear-gradient(to top,rgba(21,101,192,0.8),transparent);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:16px; }
+  .gal-item:hover .gal-over { opacity:1; }
+  .gal-lbl { color:var(--white);font-size:13px;font-weight:600; }
+  .g1{background:linear-gradient(135deg,#1565C0,#1E88E5);}
+  .g2{background:linear-gradient(135deg,#E65100,#FF8F00);}
+  .g3{background:linear-gradient(135deg,#1B5E20,#388E3C);}
+  .g4{background:linear-gradient(135deg,#4A148C,#7B1FA2);}
+  .g5{background:linear-gradient(135deg,#006064,#00897B);}
+  .g6{background:linear-gradient(135deg,#BF360C,#E64A19);}
+  .g7{background:linear-gradient(135deg,#1A237E,#3949AB);}
+  .g8{background:linear-gradient(135deg,#33691E,#558B2F);}
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .about-card { background: var(--blue); border-radius: 14px; padding: 40px 32px; color: var(--white); text-align: center; }
+  .about-icon { font-size: 60px; margin-bottom: 16px; }
+  .about-name { font-family: 'Merriweather', serif; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .about-loc { font-size: 12px; color: rgba(255,255,255,0.7); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+  .about-sep { width: 36px; height: 3px; background: var(--orange); margin: 0 auto 18px; border-radius: 2px; }
+  .about-quote { font-size: 13px; color: rgba(255,255,255,0.8); font-style: italic; line-height: 1.7; }
+  .vals { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+  .val { background: rgba(255,255,255,0.1); border-radius: 8px; padding: 16px; }
+  .val-icon { font-size: 20px; margin-bottom: 6px; }
+  .val-name { font-size: 13px; font-weight: 600; color: var(--white); }
+  .about-text-side .sec-tag { text-align: left; }
+  .about-h { font-family: 'Merriweather', serif; font-size: 30px; font-weight: 700; color: var(--dark); margin-bottom: 16px; line-height: 1.3; }
+  .about-p { font-size: 14px; color: var(--gray); line-height: 1.85; margin-bottom: 14px; }
+  .timeline { margin-top: 30px; }
+  .tl { display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-start; }
+  .tl-dot { min-width: 36px; height: 36px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: var(--white); flex-shrink: 0; }
+  .tl-yr { font-size: 11px; color: var(--orange); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+  .tl-ev { font-size: 13px; color: var(--dark); font-weight: 500; }
+
+  /* ADMISSION */
+  .adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+  .form-box { background: var(--white); border-radius: 14px; padding: 40px; box-shadow: 0 6px 30px rgba(0,0,0,0.1); }
+  .form-h { font-family: 'Merriweather', serif; font-size: 22px; color: var(--dark); font-weight: 700; margin-bottom: 4px; }
+  .form-s { font-size: 13px; color: var(--gray); margin-bottom: 28px; }
+  .fg { margin-bottom: 16px; }
+  .fl { display: block; font-size: 11px; font-weight: 600; color: var(--dark); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+  .fi, .fse, .fta {
+    width: 100%; padding: 11px 14px; border-radius: 7px;
+    border: 1.5px solid #DDE3EA; background: var(--light);
+    font-family: 'Poppins', sans-serif; font-size: 13px; color: var(--dark);
+    outline: none; transition: all 0.2s;
+  }
+  .fi:focus, .fse:focus, .fta:focus { border-color: var(--blue); background: var(--white); box-shadow: 0 0 0 3px rgba(21,101,192,0.1); }
+  .fta { height: 90px; resize: vertical; }
+  .fr { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fsub {
+    width: 100%; background: var(--blue); color: var(--white); border: none;
+    font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600;
+    padding: 13px; border-radius: 7px; cursor: pointer; transition: all 0.25s; margin-top: 6px;
+  }
+  .fsub:hover { background: var(--dark); transform: translateY(-1px); }
+
+  .steps { display: flex; flex-direction: column; gap: 18px; }
+  .step { display: flex; gap: 16px; padding: 20px; background: var(--white); border-radius: 10px; border: 1.5px solid #DDE3EA; transition: all 0.25s; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+  .step:hover { border-color: var(--blue-light); transform: translateX(4px); }
+  .step-n { min-width: 40px; height: 40px; border-radius: 50%; background: var(--orange); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex-shrink: 0; }
+  .step-t { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .step-d { font-size: 12px; color: var(--gray); line-height: 1.6; }
+  .fee-box { background: var(--white); border-radius: 10px; overflow: hidden; border: 1.5px solid #DDE3EA; margin-top: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+  .fee-head { background: var(--blue); color: var(--white); padding: 14px 20px; font-size: 14px; font-weight: 600; }
+  .fee-r { display: flex; justify-content: space-between; padding: 13px 20px; border-bottom: 1px solid #f0f0f0; align-items: center; }
+  .fee-cl { font-size: 13px; font-weight: 500; color: var(--dark); }
+  .fee-am { font-size: 16px; font-weight: 700; color: var(--blue); font-family: 'Merriweather', serif; }
+
+  /* FOOTER */
+  footer { background: var(--dark); padding: 56px 5% 24px; }
+  .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; max-width: 1100px; margin: 0 auto 40px; }
+  .foot-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.8; margin-top: 14px; max-width: 240px; }
+  .foot-h { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 14px; }
+  .foot-a { display: block; font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 9px; cursor: pointer; transition: color 0.2s; text-decoration: none; }
+  .foot-a:hover { color: #FFD54F; }
+  .foot-c { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 9px; display: flex; gap: 8px; align-items: flex-start; }
+  .foot-c span { color: var(--orange); }
+  .foot-bottom { max-width: 1100px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .foot-bottom p { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+  @media(max-width:860px){
+    .hero-inner,.about-grid,.adm-grid { grid-template-columns:1fr; gap:36px; }
+    .notice-wrap { grid-template-columns:1fr; }
+    .res-summary { grid-template-columns:1fr 1fr; }
+    .gal-grid { grid-template-columns:1fr 1fr; }
+    .foot-grid { grid-template-columns:1fr 1fr; }
+    .nav-links { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="go('home')">
+    <div class="logo-box">BBD</div>
+    <div>
+      <div class="logo-name">New B B D Public School</div>
+      <div class="logo-sub">Estd. 2000 — Kakori, Lucknow, Uttar Pardesh</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="go('home',this)">Home</button>
+    <button class="nav-btn" onclick="go('academics',this)">Academics</button>
+    <button class="nav-btn" onclick="go('results',this)">Results</button>
+    <button class="nav-btn" onclick="go('faculty',this)">Faculty</button>
+    <button class="nav-btn" onclick="go('gallery',this)">Gallery</button>
+    <button class="nav-btn" onclick="go('about',this)">About</button>
+  </div>
+  <button class="nav-apply" onclick="go('admission')">Apply Now</button>
+</nav>
+
+
+<!-- ===== HOME ===== -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">Admissions Open 2025–26</div>
+        <h1 class="hero-title">Welcome to<br><span>New B B D</span><br>Public School</h1>
+        <p class="hero-desc">Providing quality education with a focus on character, discipline, and academic excellence since the year 2000. Shaping the future of Kashmir, one student at a time.</p>
+        <div class="hero-btns">
+          <button class="btn-orange" onclick="go('admission')">Apply for Admission</button>
+          <button class="btn-outline" onclick="go('about')">Learn More</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><div class="hstat-num">96%</div><div class="hstat-lbl">Pass Rate</div></div>
+          <div class="hstat"><div class="hstat-num">40+</div><div class="hstat-lbl">Faculty</div></div>
+          <div class="hstat"><div class="hstat-num">1500+</div><div class="hstat-lbl">Students</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="hero-card">
+          <div class="school-icon">🏫</div>
+          <div class="card-school-name">New B B D Public School</div>
+          <div class="card-estb">Established 2000</div>
+          <div class="card-divider"></div>
+          <div class="card-motto">"Knowledge today, Leadership tomorrow.<br>We nurture minds that shape the nation."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="sec bg-light">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Why Choose Us</div>
+        <div class="sec-title">What We Offer</div>
+        <div class="sec-bar"></div>
+        <p class="sec-sub">We provide an all-round education that goes beyond textbooks — nurturing talent, building confidence, and instilling strong values.</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card"><div class="card-icon">📖</div><div class="card-title">Strong Academics</div><p class="card-desc">Experienced teachers, structured curriculum, and regular assessments to keep every student on track.</p></div>
+        <div class="card"><div class="card-icon">🔬</div><div class="card-title">Science Labs</div><p class="card-desc">Modern Physics, Chemistry, and Biology labs for practical learning and hands-on experiments.</p></div>
+        <div class="card"><div class="card-icon">💻</div><div class="card-title">Computer Lab</div><p class="card-desc">Updated computer lab with internet access, teaching digital skills for the modern world.</p></div>
+        <div class="card"><div class="card-icon">⚽</div><div class="card-title">Sports & Fitness</div><p class="card-desc">Cricket, football, athletics and indoor games. Physical fitness is a key part of our school life.</p></div>
+        <div class="card"><div class="card-icon">🎨</div><div class="card-title">Arts & Culture</div><p class="card-desc">Drawing, crafts, music, and annual cultural programmes to bring out the creative side of students.</p></div>
+        <div class="card"><div class="card-icon">🛡️</div><div class="card-title">Safe Environment</div><p class="card-desc">Safe, supervised, and caring campus where every child feels secure and valued every day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notice Board -->
+  <section class="sec bg-sky">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Updates</div>
+        <div class="sec-title">Notice Board</div>
+        <div class="sec-bar"></div>
+      </div>
+      <div class="notice-wrap">
+        <div class="notice-box">
+          <div class="notice-top"><h3>Announcements</h3><span class="notice-badge">New</span></div>
+          <div class="notice-row"><div class="n-date"><div class="n-day">14</div><div class="n-mon">May</div></div><div><div class="n-title">Annual Sports Day 2025</div><div class="n-info">All students must participate. Details shared in class.</div></div></div>
+          <div class="notice-row"><div class="n-date"><div class="n-day">10</div><div class="n-mon">May</div></div><div><div class="n-title">Class X Results Declared</div><div class="n-info">96% students passed in First Division. Congratulations!</div></div></div>
+          <div class="notice-row"><div class="n-date"><div class="n-day">02</div><div class="n-mon">May</div></div><div><div class="n-title">Summer Vacation Notice</div><div class="n-info">School closed May 20 to June 28, 2025.</div></div></div>
+          <div class="notice-row"><div class="n-date"><div class="n-day">28</div><div class="n-mon">Apr</div></div><div><div class="n-title">Parent-Teacher Meeting</div><div class="n-info">PTM on May 8. All parents are requested to attend.</div></div></div>
+        </div>
+        <div class="notice-box">
+          <div class="notice-top"><h3>Exam Schedule</h3><span class="notice-badge">Upcoming</span></div>
+          <div class="notice-row"><div class="n-date"><div class="n-day">20</div><div class="n-mon">May</div></div><div><div class="n-title">Class VI–VIII Unit Test</div><div class="n-info">Maths, Science, English. Admit cards issued.</div></div></div>
+          <div class="notice-row"><div class="n-date"><div class="n-day">22</div><div class="n-mon">May</div></div><div><div class="n-title">Class IX Half-Yearly Exam</div><div class="n-info">All subjects. Strict exam rules apply.</div></div></div>
+          <div class="notice-row"><div class="n-date"><div class="n-day">24</div><div class="n-mon">May</div></div><div><div class="n-title">Class XI Practicals</div><div class="n-info">Physics, Chemistry, Biology practicals begin.</div></div></div>
+          <div class="notice-row"><div class="n-date"><div class="n-day">26</div><div class="n-mon">May</div></div><div><div class="n-title">Class XII Pre-Board</div><div class="n-info">All streams. Timetable on school notice board.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end home -->
+
+
+<!-- ===== ACADEMICS ===== -->
+<div class="page" id="page-academics">
+  <section class="sec bg-blue" style="padding-top:120px;">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Curriculum</div>
+        <div class="sec-title white">Our Academic Programmes</div>
+        <div class="sec-bar"></div>
+      </div>
+      <div class="cards-grid">
+        <div class="card"><div class="card-icon">📐</div><div class="card-title">Mathematics</div><p class="card-desc">From basic arithmetic to advanced calculus. Structured for all levels, Class I to XII, with focus on board and competitive exams.</p></div>
+        <div class="card"><div class="card-icon">🔬</div><div class="card-title">Science</div><p class="card-desc">Physics, Chemistry, and Biology taught with practical lab sessions, encouraging curiosity and scientific thinking.</p></div>
+        <div class="card"><div class="card-icon">📚</div><div class="card-title">English & Urdu</div><p class="card-desc">Strong emphasis on reading, writing, grammar, and communication skills in both languages.</p></div>
+        <div class="card"><div class="card-icon">🌍</div><div class="card-title">Social Studies</div><p class="card-desc">History, Geography, Civics and Economics with special attention to local Kashmir history and culture.</p></div>
+        <div class="card"><div class="card-icon">💻</div><div class="card-title">Computer Science</div><p class="card-desc">Programming fundamentals, MS Office, internet skills, and digital literacy for Classes VI and above.</p></div>
+        <div class="card"><div class="card-icon">🎨</div><div class="card-title">Arts & Craft</div><p class="card-desc">Drawing, painting, and creative crafts to build visual thinking and artistic expression in all students.</p></div>
+        <div class="card"><div class="card-icon">📊</div><div class="card-title">Commerce (XI–XII)</div><p class="card-desc">Accountancy, Business Studies, and Economics for students pursuing commerce in senior secondary.</p></div>
+        <div class="card"><div class="card-icon">🏋️</div><div class="card-title">Physical Education</div><p class="card-desc">Regular PE classes, yoga, and team sports to promote fitness, teamwork, and a healthy lifestyle.</p></div>
+        <div class="card"><div class="card-icon">🙏</div><div class="card-title">Moral Education</div><p class="card-desc">Value-based education, discipline, and character building integrated throughout all classes.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ===== RESULTS ===== -->
+<div class="page" id="page-results">
+  <section class="sec" style="padding-top:120px;">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Academic Performance</div>
+        <div class="sec-title">Examination Results 2024</div>
+        <div class="sec-bar"></div>
+      </div>
+      <div class="res-summary">
+        <div class="res-stat"><div class="res-val">96%</div><div class="res-lbl">Pass Rate</div></div>
+        <div class="res-stat"><div class="res-val">82.4</div><div class="res-lbl">Avg Score</div></div>
+        <div class="res-stat"><div class="res-val">118</div><div class="res-lbl">Distinctions</div></div>
+        <div class="res-stat"><div class="res-val">8</div><div class="res-lbl">State Toppers</div></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rank</th><th>Student Name</th><th>Class</th><th>Maths</th><th>Science</th><th>English</th><th>Total %</th><th>Grade</th></tr></thead>
+          <tbody>
+            <tr><td><span class="rank">1</span></td><td><b>Aarav Khan</b></td><td>X-A</td><td>97</td><td>95</td><td>96</td><td>95.6%</td><td><span class="gb ga">A+</span></td></tr>
+            <tr><td><span class="rank">2</span></td><td><b>Zara Bhat</b></td><td>X-B</td><td>94</td><td>97</td><td>93</td><td>94.0%</td><td><span class="gb ga">A+</span></td></tr>
+            <tr><td><span class="rank">3</span></td><td><b>Aryan Wani</b></td><td>XII-S</td><td>96</td><td>94</td><td>90</td><td>93.3%</td><td><span class="gb ga">A+</span></td></tr>
+            <tr><td><span class="rank">4</span></td><td><b>Sara Mir</b></td><td>XII-S</td><td>91</td><td>93</td><td>95</td><td>92.5%</td><td><span class="gb ga">A</span></td></tr>
+            <tr><td><span class="rank">5</span></td><td><b>Rohan Malik</b></td><td>X-C</td><td>89</td><td>90</td><td>92</td><td>90.0%</td><td><span class="gb ga">A</span></td></tr>
+            <tr><td><span class="rank">6</span></td><td><b>Aisha Dar</b></td><td>IX-A</td><td>87</td><td>89</td><td>91</td><td>88.6%</td><td><span class="gb ga">A</span></td></tr>
+            <tr><td><span class="rank">7</span></td><td><b>Farhan Sheikh</b></td><td>XI-C</td><td>85</td><td>84</td><td>88</td><td>85.7%</td><td><span class="gb gb2">B+</span></td></tr>
+            <tr><td><span class="rank">8</span></td><td><b>Nadia Lone</b></td><td>IX-B</td><td>84</td><td>86</td><td>85</td><td>85.0%</td><td><span class="gb gb2">B+</span></td></tr>
+            <tr><td><span class="rank">9</span></td><td><b>Omar Rather</b></td><td>XII-C</td><td>82</td><td>80</td><td>86</td><td>82.8%</td><td><span class="gb gb2">B</span></td></tr>
+            <tr><td><span class="rank">10</span></td><td><b>Hira Mufti</b></td><td>X-A</td><td>80</td><td>83</td><td>84</td><td>82.3%</td><td><span class="gb gb2">B</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ===== FACULTY ===== -->
+<div class="page" id="page-faculty">
+  <section class="sec bg-light" style="padding-top:120px;">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Our Team</div>
+        <div class="sec-title">Meet Our Teachers</div>
+        <div class="sec-bar"></div>
+        <p class="sec-sub">Dedicated, qualified, and passionate educators committed to every student's growth and success.</p>
+      </div>
+      <div class="fac-grid">
+        <div class="fac-card"><div class="fac-top" style="background:#E3F2FD"><div class="fac-avatar" style="background:#1565C0">AH</div></div><div class="fac-body"><div class="fac-name">Mr. Arif Hussain</div><div class="fac-sub">Mathematics</div><div class="fac-exp">18 Years Experience</div></div></div>
+        <div class="fac-card"><div class="fac-top" style="background:#FFF3E0"><div class="fac-avatar" style="background:#E65100">SB</div></div><div class="fac-body"><div class="fac-name">Ms. Samira Bhat</div><div class="fac-sub">English</div><div class="fac-exp">12 Years Experience</div></div></div>
+        <div class="fac-card"><div class="fac-top" style="background:#E8F5E9"><div class="fac-avatar" style="background:#2E7D32">RM</div></div><div class="fac-body"><div class="fac-name">Mr. Raza Mirza</div><div class="fac-sub">Physics</div><div class="fac-exp">20 Years Experience</div></div></div>
+        <div class="fac-card"><div class="fac-top" style="background:#F3E5F5"><div class="fac-avatar" style="background:#6A1B9A">NA</div></div><div class="fac-body"><div class="fac-name">Ms. Nadia Ahmad</div><div class="fac-sub">Chemistry</div><div class="fac-exp">14 Years Experience</div></div></div>
+        <div class="fac-card"><div class="fac-top" style="background:#E0F7FA"><div class="fac-avatar" style="background:#006064">FK</div></div><div class="fac-body"><div class="fac-name">Mr. Farooq Khan</div><div class="fac-sub">Computer Science</div><div class="fac-exp">9 Years Experience</div></div></div>
+        <div class="fac-card"><div class="fac-top" style="background:#FCE4EC"><div class="fac-avatar" style="background:#AD1457">ZW</div></div><div class="fac-body"><div class="fac-name">Ms. Zainab Wani</div><div class="fac-sub">Biology</div><div class="fac-exp">11 Years Experience</div></div></div>
+        <div class="fac-card"><div class="fac-top" style="background:#FFF8E1"><div class="fac-avatar" style="background:#F57F17">IM</div></div><div class="fac-body"><div class="fac-name">Mr. Irfan Malik</div><div class="fac-sub">Social Studies</div><div class="fac-exp">16 Years Experience</div></div></div>
+        <div class="fac-card"><div class="fac-top" style="background:#E8EAF6"><div class="fac-avatar" style="background:#283593">HR</div></div><div class="fac-body"><div class="fac-name">Ms. Huma Rashid</div><div class="fac-sub">Arts & Music</div><div class="fac-exp">8 Years Experience</div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ===== GALLERY ===== -->
+<div class="page" id="page-gallery">
+  <section class="sec" style="padding-top:120px;">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Campus Life</div>
+        <div class="sec-title">Our Gallery</div>
+        <div class="sec-bar"></div>
+        <p class="sec-sub">A look into events, academics, sports and everyday life at New B B D Public School.</p>
+      </div>
+      <div class="gal-grid">
+        <div class="gal-item big g1" style="min-height:220px"><div class="gal-inner">🏫</div><div class="gal-over"><span class="gal-lbl">School Building</span></div></div>
+        <div class="gal-item g2"><div class="gal-inner">🏆</div><div class="gal-over"><span class="gal-lbl">Prize Day 2024</span></div></div>
+        <div class="gal-item g3"><div class="gal-inner">⚗️</div><div class="gal-over"><span class="gal-lbl">Science Lab</span></div></div>
+        <div class="gal-item g4"><div class="gal-inner">⚽</div><div class="gal-over"><span class="gal-lbl">Sports Day</span></div></div>
+        <div class="gal-item g5"><div class="gal-inner">🎨</div><div class="gal-over"><span class="gal-lbl">Art Exhibition</span></div></div>
+        <div class="gal-item g6"><div class="gal-inner">🎭</div><div class="gal-over"><span class="gal-lbl">Drama Festival</span></div></div>
+        <div class="gal-item g7"><div class="gal-inner">📚</div><div class="gal-over"><span class="gal-lbl">School Library</span></div></div>
+        <div class="gal-item g8"><div class="gal-inner">🎵</div><div class="gal-over"><span class="gal-lbl">Cultural Night</span></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ===== ABOUT ===== -->
+<div class="page" id="page-about">
+  <section class="sec bg-light" style="padding-top:120px;">
+    <div class="wrap">
+      <div class="about-grid">
+        <div>
+          <div class="about-card">
+            <div class="about-icon">🏫</div>
+            <div class="about-name">New B B D Public School</div>
+            <div class="about-loc">Established 2000 · Srinagar, J&K</div>
+            <div class="about-sep"></div>
+            <div class="about-quote">"Every child deserves quality education. We work each day to make that a reality."</div>
+            <div style="margin-top:10px;font-size:12px;color:rgba(255,255,255,0.6);">— School Management</div>
+            <div class="vals">
+              <div class="val"><div class="val-icon">⚖️</div><div class="val-name">Integrity</div></div>
+              <div class="val"><div class="val-icon">📖</div><div class="val-name">Learning</div></div>
+              <div class="val"><div class="val-icon">🤝</div><div class="val-name">Respect</div></div>
+              <div class="val"><div class="val-icon">🌟</div><div class="val-name">Excellence</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="about-text-side">
+          <div class="sec-tag">Our Story</div>
+          <h2 class="about-h">Serving the Community<br>Since 2000</h2>
+          <p class="about-p">New B B D Public School was established in 2000 with a clear vision — to provide affordable, high-quality education to the children of Srinagar and surrounding areas of Kashmir.</p>
+          <p class="about-p">Over the past 25 years, we have grown into a trusted institution with a strong reputation for academic results, disciplined students, and caring teachers who go beyond their duty to support every learner.</p>
+          <p class="about-p">We believe that good education is not just about marks — it is about character, confidence, and the ability to face life's challenges with courage and wisdom.</p>
+          <div class="timeline">
+            <div class="tl"><div class="tl-dot">00</div><div><div class="tl-yr">2000</div><div class="tl-ev">School founded, Classes I–VIII, 200 students</div></div></div>
+            <div class="tl"><div class="tl-dot">05</div><div><div class="tl-yr">2005</div><div class="tl-ev">Secondary section added (Class IX–X)</div></div></div>
+            <div class="tl"><div class="tl-dot">10</div><div><div class="tl-yr">2010</div><div class="tl-ev">New building and computer lab inaugurated</div></div></div>
+            <div class="tl"><div class="tl-dot">15</div><div><div class="tl-yr">2015</div><div class="tl-ev">Senior Secondary (XI–XII) classes started</div></div></div>
+            <div class="tl"><div class="tl-dot">24</div><div><div class="tl-yr">2024</div><div class="tl-ev">Smart classrooms and expanded sports ground</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ===== ADMISSION ===== -->
+<div class="page" id="page-admission">
+  <section class="sec" style="padding-top:120px;">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Join Our School</div>
+        <div class="sec-title">Admissions 2025–26</div>
+        <div class="sec-bar"></div>
+        <p class="sec-sub">Applications are now open for Classes I to XII. Fill the form below and we will get back to you.</p>
+      </div>
+      <div class="adm-grid">
+        <div class="form-box">
+          <div class="form-h">Enquiry Form</div>
+          <div class="form-s">Our team will contact you within 24 hours of submitting.</div>
+          <div class="fr">
+            <div class="fg"><label class="fl">First Name</label><input class="fi" type="text" placeholder="First name"></div>
+            <div class="fg"><label class="fl">Last Name</label><input class="fi" type="text" placeholder="Last name"></div>
+          </div>
+          <div class="fg"><label class="fl">Parent / Guardian Name</label><input class="fi" type="text" placeholder="Full name"></div>
+          <div class="fr">
+            <div class="fg"><label class="fl">Mobile Number</label><input class="fi" type="tel" placeholder="+91 XXXXX XXXXX"></div>
+            <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="email@example.com"></div>
+          </div>
+          <div class="fr">
+            <div class="fg"><label class="fl">Applying for Class</label>
+              <select class="fse">
+                <option>Select Class</option>
+                <option>Class I</option><option>Class II</option><option>Class III</option><option>Class IV</option>
+                <option>Class V</option><option>Class VI</option><option>Class VII</option><option>Class VIII</option>
+                <option>Class IX</option><option>Class X</option><option>Class XI</option><option>Class XII</option>
+              </select>
+            </div>
+            <div class="fg"><label class="fl">Session</label>
+              <select class="fse"><option>2025–26</option><option>2026–27</option></select>
+            </div>
+          </div>
+          <div class="fg"><label class="fl">Message (Optional)</label><textarea class="fta" placeholder="Any questions or special requests..."></textarea></div>
+          <button class="fsub" onclick="alert('Thank you! We will contact you within 24 hours.')">Submit Enquiry</button>
+        </div>
+        <div>
+          <div class="sec-tag" style="margin-bottom:14px;">How to Apply</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div><div class="step-t">Submit Enquiry</div><div class="step-d">Fill the online form or visit our school office between 9 AM and 2 PM on weekdays.</div></div></div>
+            <div class="step"><div class="step-n">2</div><div><div class="step-t">Collect Form & Prospectus</div><div class="step-d">Receive the admission form and document checklist from the school office.</div></div></div>
+            <div class="step"><div class="step-n">3</div><div><div class="step-t">Assessment / Interview</div><div class="step-d">Classes V and above appear for a written test. Classes I–IV have a simple interaction session.</div></div></div>
+            <div class="step"><div class="step-n">4</div><div><div class="step-t">Confirm Admission</div><div class="step-d">Pay the admission fee and submit documents to secure your child's seat.</div></div></div>
+          </div>
+          <div class="fee-box">
+            <div class="fee-head">Annual Fee Structure</div>
+            <div class="fee-r"><span class="fee-cl">Class I – V (Primary)</span><span class="fee-am">₹24,000</span></div>
+            <div class="fee-r"><span class="fee-cl">Class VI – VIII (Middle)</span><span class="fee-am">₹30,000</span></div>
+            <div class="fee-r"><span class="fee-cl">Class IX – X (Secondary)</span><span class="fee-am">₹36,000</span></div>
+            <div class="fee-r"><span class="fee-cl">Class XI – XII (Sr. Secondary)</span><span class="fee-am">₹42,000</span></div>
+            <div class="fee-r" style="background:#E3F2FD"><span class="fee-cl" style="color:var(--blue)">🎓 Merit Scholarship Available</span><span style="font-size:12px;color:var(--gray)">Up to 50%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="nav-logo">
+        <div class="logo-box">BBD</div>
+        <div>
+          <div class="logo-name">New B B D Public School</div>
+          <div class="logo-sub">Estd. 2000</div>
+        </div>
+      </div>
+      <p class="foot-desc">Providing quality education to the children of Kashmir since the year 2000.</p>
+    </div>
+    <div>
+      <div class="foot-h">Quick Links</div>
+      <a class="foot-a" onclick="go('home')">Home</a>
+      <a class="foot-a" onclick="go('academics')">Academics</a>
+      <a class="foot-a" onclick="go('results')">Results</a>
+      <a class="foot-a" onclick="go('faculty')">Faculty</a>
+      <a class="foot-a" onclick="go('gallery')">Gallery</a>
+      <a class="foot-a" onclick="go('admission')">Admissions</a>
+    </div>
+    <div>
+      <div class="foot-h">Academics</div>
+      <a class="foot-a">Primary (I–V)</a>
+      <a class="foot-a">Middle (VI–VIII)</a>
+      <a class="foot-a">Secondary (IX–X)</a>
+      <a class="foot-a">Senior Sec. (XI–XII)</a>
+    </div>
+    <div>
+      <div class="foot-h">Contact</div>
+      <div class="foot-c"><span>📍</span>Srinagar, Jammu & Kashmir</div>
+      <div class="foot-c"><span>📞</span>+91-194-XXXXXXX</div>
+      <div class="foot-c"><span>✉️</span>info@newbbdschool.edu</div>
+      <div class="foot-c"><span>🕐</span>Mon–Sat: 8 AM – 3 PM</div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2025 New B B D Public School. All rights reserved.</p>
+    <p>Estd. 2000 — Srinagar, Kashmir</p>
+  </div>
+</footer>
+
+<script>
+  function go(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.addEventListener('click', function() {
+      this.closest('div').querySelectorAll('.filter-btn').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
